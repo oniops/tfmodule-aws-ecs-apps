@@ -5,4 +5,7 @@ resource "aws_cloudwatch_log_group" "this" {
   lifecycle {
     create_before_destroy = true
   }
+  tags = merge(local.tags, {
+    Name = local.cloudwatch_log_group_name
+  })
 }

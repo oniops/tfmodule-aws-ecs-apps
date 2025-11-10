@@ -1,4 +1,4 @@
-# Create listener to Backend ALB
+# Create listener to Backend ELB
 resource "aws_lb_listener" "this" {
   count             = var.create_ecs_service && local.enable_backend_alb ? 1 : 0
   load_balancer_arn = try(data.aws_lb.this[0].arn, null)
@@ -15,6 +15,13 @@ resource "aws_lb_listener" "this" {
   lifecycle {
     ignore_changes = [default_action]
   }
+  
+  depends_on = [
+    aws_lb_target_group.this,
+    aws_lb_target_group.blue,
+    aws_lb_target_group.green,
+  ]
+
 }
 
 # Add listener rule to Frontend ALB
@@ -58,5 +65,11 @@ resource "aws_lb_listener_rule" "this" {
   lifecycle {
     ignore_changes = [action]
   }
-
+  
+  depends_on = [
+    aws_lb_target_group.this,
+    aws_lb_target_group.blue,
+    aws_lb_target_group.green,
+  ]
+  
 }
