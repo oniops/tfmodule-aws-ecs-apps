@@ -69,8 +69,9 @@ resource "aws_ecs_task_definition" "this" {
   dynamic "volume" {
     for_each = var.volume
     content {
-      name      = volume.value.name
-      host_path = try(volume.value.host_path, "")
+      name                = volume.value.name
+      host_path           = try(volume.value.host_path, "")
+      configure_at_launch = try(volume.value.configure_at_launch, false)
 
       dynamic "docker_volume_configuration" {
         for_each = try(volume.value.docker_volume_configuration, null) != null ? [volume.value.docker_volume_configuration] : []
@@ -94,8 +95,8 @@ resource "aws_ecs_task_definition" "this" {
   }
 
   tags = merge(local.tags,
-    var.tags,
-    {
+    var.tags, {
       Name = local.task_definition_name
-    })
+  })
+
 }
