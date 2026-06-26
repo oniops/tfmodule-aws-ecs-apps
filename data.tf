@@ -20,7 +20,7 @@ data "aws_lb_listener" "front" {
 data "aws_service_discovery_dns_namespace" "dns" {
   count = var.enable_service_discovery ? 1 : 0
   name  = local.namespace_domain_name
-  type  = "DNS_PRIVATE"
+  type  = var.namespace_type != null ? var.namespace_type : "DNS_PRIVATE"
 }
 
 data "aws_service_discovery_http_namespace" "ans" {
