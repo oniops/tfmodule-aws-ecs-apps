@@ -6,13 +6,13 @@ variable "create_ecs_service" {
 variable "service_name" {
   description = "ecs application service name"
   type        = string
-  default = null
+  default     = null
 }
 
 variable "container_name" {
   description = "ecs application container name"
   type        = string
-  default = null
+  default     = null
 }
 
 ### ECS Cluster
@@ -209,9 +209,9 @@ EOF
 }
 
 variable "volume" {
-  type = list(any)
-  default = []
-  description =<<-EOF
+  type        = list(any)
+  default     = []
+  description = <<-EOF
 List of objects defining which Docker or EFS volumes are available to containers
 
   ex)
@@ -242,7 +242,7 @@ EOF
 variable "mountPoints" {
   type        = list(any)
   default     = []
-  description =<<-EOF
+  description = <<-EOF
 List of mountPoints for volume
 
   ex)
@@ -261,7 +261,7 @@ EOF
 
 variable "logConfiguration" {
   description = "logConfiguration"
-  type        = object({
+  type = object({
     logDriver = string
     options   = map(string)
   })
@@ -282,8 +282,8 @@ variable "logConfiguration" {
 }
 
 variable "linuxParameters" {
-  type        = any
-  default     = {
+  type = any
+  default = {
     initProcessEnabled = true
   }
   description = <<EOF
@@ -537,6 +537,12 @@ variable "namespace_domain_name" {
   default     = null
 }
 
+variable "namespace_type" {
+  description = "Type of the namespace. Allowed values are DNS_PUBLIC or DNS_PRIVATE."
+  type        = string
+  default     = null
+}
+
 variable "enable_service_discovery" {
   description = "CloudMap Domain based Service Discovery"
   type        = bool
@@ -570,7 +576,7 @@ EOF
 # ECR
 variable "repository" {
   description = "container image repository"
-  type        = object({
+  type = object({
     url  = string
     name = string
   })
