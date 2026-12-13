@@ -326,7 +326,7 @@ variable "enable_cloudwatch_log_group" {
 variable "retention_in_days" {
   description = "cloudwatch log group retention_in_days"
   type        = number
-  default     = 14
+  default     = 90
 }
 
 variable "tags" {
