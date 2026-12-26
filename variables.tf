@@ -517,6 +517,27 @@ variable "stickiness_type" {
   default     = "source_ip"
 }
 
+variable "additional_target_groups" {
+  description = <<-EOF
+Target groups created outside of this module that the ECS service registers its tasks to, in addition to the default one.
+The container ports are added to the port mappings unless portMappings is set.
+It is applied only when the service is created because changes of load_balancer are ignored.
+
+  ex)
+    additional_target_groups = {
+      nlb = {
+        target_group_arn = aws_lb_target_group.nlb.arn
+        container_port   = 8081
+      }
+    }
+EOF
+  type = map(object({
+    target_group_arn = string
+    container_port   = number
+  }))
+  default = {}
+}
+
 #
 variable "listener_port" {
   description = "The listener port number for application service of ELB"
