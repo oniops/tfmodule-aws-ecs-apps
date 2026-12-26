@@ -10,13 +10,27 @@ locals {
     }
   } : null
 
-  portMappings = length(var.portMappings) > 0 ? var.portMappings : var.task_port > 0 ? [
-    {
-      containerPort = var.task_port
-      protocol      = "tcp"
-      name          = var.app_name
-    }
-  ] : []
+  # Ports of additional_target_groups, grouped so that a port shared by several target groups is mapped once
+  additional_ports = {
+    for key, tg in var.additional_target_groups : tg.container_port => key... if tg.container_port != var.task_port
+  }
+
+  portMappings = length(var.portMappings) > 0 ? var.portMappings : concat(
+    var.task_port > 0 ? [
+      {
+        containerPort = var.task_port
+        protocol      = "tcp"
+        name          = var.app_name
+      }
+    ] : [],
+    [
+      for port, keys in local.additional_ports : {
+        containerPort = tonumber(port)
+        protocol      = "tcp"
+        name          = "${var.app_name}-${keys[0]}"
+      }
+    ]
+  )
 
   container_definition = [
     {
